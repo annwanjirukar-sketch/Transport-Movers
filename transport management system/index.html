@@ -1,12 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> MOVERS TRANSPORTERS </title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftMove Transport Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background: #1e3a8a;
+    padding: 15px 0;
+    color: white;
+    text-align: center;
+}
+
+nav {
+    background: #2563eb;
+    padding: 10px;
+    text-align: center;
+}
+
+nav button {
+    background: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+nav button:hover {
+    background: #ddd;
+}
+
+section {
+    display: none;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.active {
+    display: block;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.service-card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    width: 280px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 6px;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+button.submit-btn {
+    background: #1e3a8a;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+footer {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+</style>
 </head>
-<body> 
-    <h1>welcome to mover managment systems </h1>
-    
+
+<body>
+
+<header>
+    <h2>SwiftMove Transport Services</h2>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('services')">Services</button>
+    <button onclick="showSection('gallery')">Gallery</button>
+    <button onclick="showSection('quote')">Request Quote</button>
+    <button onclick="showSection('contact')">Contact</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h1>Reliable & Professional Moving Services</h1>
+    <p>Safe, Fast and Affordable Transport Solutions</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2>About Us</h2>
+        <p>
+            SwiftMove is a professional transport and moving company dedicated 
+            to delivering safe and efficient relocation services. We specialize 
+            in residential, commercial, and long-distance moving.
+        </p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="container">
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service-card">
+                <h3>Residential Moving</h3>
+                <p>Safe and secure home relocation services.</p>
+            </div>
+            <div class="service-card">
+                <h3>Office Relocation</h3>
+                <p>Efficient and organized business moves.</p>
+            </div>
+            <div class="service-card">
+                <h3>Long Distance Transport</h3>
+                <p>Nationwide logistics and transportation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <h2>Gallery</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="">
+        </div>
+    </div>
+</section>
+
+<!-- REQUEST QUOTE -->
+<section id="quote">
+    <div class="container">
+        <h2>Request a Quote</h2>
+
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Full Name">
+            <div id="nameError" class="error"></div>
+
+            <input type="email" id="email" placeholder="Email">
+            <div id="emailError" class="error"></div>
+
+            <input type="number" id="distance" placeholder="Distance (km)">
+            <input type="number" id="volume" placeholder="Volume (m³)">
+
+            <button type="submit" class="submit-btn">Calculate Estimate</button>
+            <h3 id="result"></h3>
+        </form>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p>Email: annwanjirukar@gmail.com</p>
+        <p>Phone: +254729164321</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SwiftMove Transport Services. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showSection(sectionId) {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+    document.getElementById(sectionId).classList.add("active");
+}
+
+function validateForm() {
+    let valid = true;
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+
+    if (!name) {
+        document.getElementById("nameError").innerText = "Name is required";
+        valid = false;
+    }
+
+    if (!email) {
+        document.getElementById("emailError").innerText = "Email is required";
+        valid = false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+        document.getElementById("emailError").innerText = "Invalid email format";
+        valid = false;
+    }
+
+    if (valid) {
+        calculateQuote();
+    }
+
+    return false;
+}
+
+function calculateQuote() {
+    let distance = parseFloat(document.getElementById("distance").value) || 0;
+    let volume = parseFloat(document.getElementById("volume").value) || 0;
+
+    const baseRate = 5;
+    const volumeRate = 2;
+
+    let total = (distance * baseRate) + (volume * volumeRate);
+
+    document.getElementById("result").innerText = 
+        "Estimated Cost: $" + total.toFixed(2);
+}
+</script>
+
 </body>
 </html>
